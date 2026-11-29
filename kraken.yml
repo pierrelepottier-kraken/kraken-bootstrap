@@ -1,0 +1,6 @@
+schedule: '0 6 * * *'
+retries: 2
+retry_delay_minutes: 5
+timeout_minutes: 30
+env:
+  OUTPUT_DIR: /job/output

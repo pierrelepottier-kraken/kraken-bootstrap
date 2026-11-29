@@ -37,7 +37,9 @@ Le Makefile reste pratique pour la démo :
 - `make ci-runs` : voir les dernières exécutions sur GitHub, une fois les workflows publiés.
 - `make ci-logs RUN_ID=123456` : lire les logs d'une exécution, avec son identifiant donné par `make ci-runs`.
 
-Dans GitHub Actions, `kraken-bootstrap/.github/workflows/ci.yml` appelle le workflow complet de `kraken`. Celui-ci enchaîne les jobs `lint-test` et `build-push` : il récupère le dépôt appelant et utilise ses recettes `just install`, `just lint` et `just test` dans des étapes séparées, pour voir où ça échoue. Chaque dépôt peut donc adapter ses commandes tout en gardant les mêmes noms pour la CI. Les commandes de démo ci-dessus ne font ni commit, ni push, ni publication d'image.
+Dans GitHub Actions, `.github/workflows/ci.yml` appelle le workflow de `kraken`. La CI récupère le dépôt des stations, valide son manifeste et lance ses recettes `just install`, `just lint` et `just test`. Elle construit l’image avec le Dockerfile Python fourni par Kraken. Pour utiliser `make docker-build` en local, placer les deux dépôts côte à côte.
+
+Sur `main`, la CI publie l’image sur GHCR et envoie le DAG généré dans `deployments`. Airflow lit ce dépôt et lance les stations selon l’horaire de `kraken.yml`. [Déployer les stations et lire le Parquet](https://github.com/pierrelepottier-kraken/kraken/blob/main/docs/deployer-stations.md)
 
 ## Variables d'environnement
 

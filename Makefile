@@ -1,5 +1,6 @@
 PYTHON ?= python3
 IMAGE ?= kraken-bootstrap
+DOCKERFILE ?= $(if $(wildcard Dockerfile),Dockerfile,../kraken/images/python/Dockerfile.standalone)
 OUT_DIR ?= out
 RUN_ID ?=
 
@@ -31,6 +32,7 @@ help:
 		'Construire et lancer Docker :' \
 		'  make docker-build       Construire avec le cache et afficher les étapes' \
 		'  make docker-rebuild     Reconstruire sans le cache des étapes Docker' \
+		'  DOCKERFILE=chemin       Utiliser une autre recette pour la construction' \
 		'  make docker-run         Lancer le job ; résultat temporaire dans le conteneur' \
 		'  make docker-run-volume  Lancer le job et conserver/remplacer out/stations.parquet' \
 		'  make docker-output      Lire le Parquet du dossier partagé avec Python dans Docker' \
@@ -82,10 +84,10 @@ run:
 
 # Construction : les commandes restent affichées pour voir ce que make exécute.
 docker-build:
-	docker build --progress=plain -t "$(IMAGE)" .
+	docker build --progress=plain -f "$(DOCKERFILE)" -t "$(IMAGE)" .
 
 docker-rebuild:
-	docker build --no-cache --progress=plain -t "$(IMAGE)" .
+	docker build --no-cache --progress=plain -f "$(DOCKERFILE)" -t "$(IMAGE)" .
 
 # Sans volume, le résultat disparaît avec le conteneur à la fin du job.
 docker-run:
@@ -103,7 +105,7 @@ docker-output:
 
 docker-info:
 	docker image inspect --format 'Utilisateur configuré : {{if index .Config "User"}}{{index .Config "User"}}{{else}}root (par défaut){{end}} | Commande : {{json .Config.Cmd}} | Taille : {{.Size}} octets' "$(IMAGE)"
-	docker run --rm --entrypoint sh "$(IMAGE)" -c 'id; pwd; ls -ld /app /app/output; ls /app'
+	docker run --rm --entrypoint sh "$(IMAGE)" -c 'id; pwd; ls -ld . output; ls .'
 
 docker-images:
 	docker image ls "$(IMAGE)"

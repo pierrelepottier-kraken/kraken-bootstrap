@@ -1,4 +1,4 @@
-# kraken-bootstrap
+# stations-python
 
 Petit job de données (stations de vélos en libre-service → taux de remplissage → Parquet) utilisé comme fil rouge des TP ; il servira aussi de premier job à déployer avec Kraken, le projet du module.
 
@@ -11,8 +11,8 @@ Petit job de données (stations de vélos en libre-service → taux de remplissa
 
 ## Démarrer
 
-1. Clique sur **Use this template** pour créer ton propre dépôt.
-2. Clone-le sur ta machine.
+1. Clone le dépôt avec `git clone https://github.com/pierrelepottier-kraken/stations-python.git`.
+2. Entre dans le dossier avec `cd stations-python`.
 3. Installe `just` (sur macOS : `brew install just`).
 4. Vérifie ton poste avec `make doctor`, puis installe les dépendances avec `make install`.
 5. Vérifie le code et lance le programme : `make ci run`.
@@ -28,7 +28,7 @@ Chaque dépôt de job fournit son propre `justfile` à la racine, avec les même
 
 Une recette réussie renvoie le code de sortie `0` ; un échec renvoie un code non nul, ce qui fait échouer l'étape GitHub Actions. Le rapport JUnit permet de lire le détail des tests.
 
-Depuis `kraken-bootstrap`, tu peux utiliser `make install`, `make lint`, `make test` ou `make ci` : ces commandes appellent directement le `justfile` du dépôt. Pour le Lab 2, utilise Python 3.12 : `make install PYTHON=python3.12` si ce n'est pas ton `python3` par défaut.
+Depuis `stations-python`, tu peux utiliser `make install`, `make lint`, `make test` ou `make ci` : ces commandes appellent directement le `justfile` du dépôt. Pour le Lab 2, utilise Python 3.12 : `make install PYTHON=python3.12` si ce n'est pas ton `python3` par défaut.
 
 Le Makefile reste pratique pour la démo :
 

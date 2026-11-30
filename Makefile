@@ -1,5 +1,5 @@
 PYTHON ?= python3
-IMAGE ?= kraken-bootstrap
+IMAGE ?= stations-python
 DOCKERFILE ?= $(if $(wildcard Dockerfile),Dockerfile,../kraken/images/python/Dockerfile.standalone)
 OUT_DIR ?= out
 RUN_ID ?=
@@ -48,7 +48,7 @@ help:
 		'Image = environnement préparé par build ; conteneur = une exécution de cette image.' \
 		'--rm supprime le conteneur après arrêt ; le dossier partagé reste sur le Mac.' \
 		'Les commandes docker-run utilisent la dernière image construite : reconstruire après une modification.' \
-		'Exemples : make docker-info IMAGE=kraken-bootstrap:naif ; make docker-run-volume OUT_DIR=out-essai' \
+		'Exemples : make docker-info IMAGE=stations-python:naif ; make docker-run-volume OUT_DIR=out-essai' \
 		'Aucune de ces commandes ne fait de commit ni de push.'
 
 doctor:

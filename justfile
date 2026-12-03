@@ -16,7 +16,11 @@ lint:
 
 # Run tests and save reports/junit.xml, including test failures.
 test:
-    .venv/bin/python -m pytest -q --junitxml=reports/junit.xml
+    .venv/bin/python -m pytest -q --ignore=tests/test_quality.py --junitxml=reports/junit.xml
 
-# Run lint, then tests. Run the install recipe first.
-ci: lint test
+# Check the real input data and the Parquet written by the job.
+quality:
+    .venv/bin/python -m pytest -q tests/test_quality.py --junitxml=reports/junit-quality.xml
+
+# Run lint, unit tests, then data quality checks. Run the install recipe first.
+ci: lint test quality

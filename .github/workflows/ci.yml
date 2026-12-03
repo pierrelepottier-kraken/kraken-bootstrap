@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   kraken:
-    uses: pierrelepottier-kraken/kraken/.github/workflows/kraken.yml@main
+    uses: pierrelepottier-kraken/kraken/.github/workflows/kraken.yml@porte-qualite-oral
     secrets:
       KRAKEN_DEPLOY_KEY: ${{ secrets.KRAKEN_DEPLOY_KEY }}
       KRAKEN_PROD_DEPLOY_KEY: ${{ secrets.KRAKEN_PROD_DEPLOY_KEY }}
